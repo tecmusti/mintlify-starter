@@ -209,7 +209,11 @@
               {
                 "group": "Account and privacy",
                 "icon": "shield",
-                "pages": []
+                "pages": [
+                  "help/photos-training",
+                  "help/commercial-use",
+                  "help/delete-account"
+                ]
               },
               {
                 "group": "Troubleshooting",

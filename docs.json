@@ -198,7 +198,13 @@
               {
                 "group": "Store integrations",
                 "icon": "store",
-                "pages": []
+                "pages": [
+                  "help/shopify",
+                  "help/ikas",
+                  "help/trendyol",
+                  "help/other-platforms",
+                  "help/ai-assistants"
+                ]
               },
               {
                 "group": "Account and privacy",

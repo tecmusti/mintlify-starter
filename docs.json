@@ -187,7 +187,13 @@
               {
                 "group": "Credits and billing",
                 "icon": "wallet",
-                "pages": []
+                "pages": [
+                  "help/how-credits-work",
+                  "help/buy-credits",
+                  "help/credits-expire",
+                  "help/failed-generation-credits",
+                  "help/invoices"
+                ]
               },
               {
                 "group": "Store integrations",

@@ -218,12 +218,21 @@
               {
                 "group": "Troubleshooting",
                 "icon": "life-buoy",
-                "pages": []
+                "pages": [
+                  "help/product-looks-different",
+                  "help/generation-failed",
+                  "help/generation-taking-long",
+                  "help/store-upload-failed",
+                  "help/no-characters",
+                  "help/contact"
+                ]
               },
               {
                 "group": "Affiliate program",
                 "icon": "handshake",
-                "pages": []
+                "pages": [
+                  "help/affiliate-program"
+                ]
               }
             ]
           }

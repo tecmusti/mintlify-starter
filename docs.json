@@ -149,7 +149,16 @@
               {
                 "group": "Images",
                 "icon": "image",
-                "pages": []
+                "pages": [
+                  "help/find-scene",
+                  "help/scene-variants",
+                  "help/custom-scene",
+                  "help/multiple-products",
+                  "help/edit-with-ai",
+                  "help/saved-settings",
+                  "help/uncensored",
+                  "help/download-images"
+                ]
               },
               {
                 "group": "Characters",

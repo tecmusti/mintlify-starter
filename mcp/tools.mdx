@@ -47,7 +47,7 @@ Some variants have **variables**: details you can choose, such as a box color. `
 | `list_characters` | Curated and your own characters, or only yours | Free |
 | `create_character` | Create a character from an image URL. Same as [POST /characters](/api/characters/create) | Free |
 | `update_character` | Change a character's details; fields you leave out are kept | Free |
-| `delete_character` | Archive one of your characters | Free |
+| `delete_character` | Delete one of your characters | Free |
 
 Over MCP, each character's `variants` come back as objects with an `id`, a `body_type` (`Slim`, `Regular`, `Curvy`, `Plus`, `Plus+` or `Plus++`) and a `url`. To use a character in `generate_image`, pass a variant `id` or `url`, not the character's own `id`.
 
@@ -97,7 +97,7 @@ A finished generation also reports what it cost and what is left:
   "balance": 51719.5,
   "app_limit_24h": 2000,
   "app_spent_24h": 400,
-  "app_remaining_24h": 19600
+  "app_remaining_24h": 1600
 }
 ```
 

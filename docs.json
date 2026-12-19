@@ -311,5 +311,10 @@
         ]
       }
     ]
+  },
+  "seo": {
+    "metatags": {
+      "canonical": "https://www.estudjo.com/docs"
+    }
   }
 }

@@ -131,6 +131,110 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Help Center",
+            "groups": [
+              {
+                "group": "Get started",
+                "icon": "rocket",
+                "pages": [
+                  "help/what-is-estudjo",
+                  "help/create-account",
+                  "help/first-image",
+                  "help/best-input-photos",
+                  "help/choose-model"
+                ]
+              },
+              {
+                "group": "Images",
+                "icon": "image",
+                "pages": [
+                  "help/find-scene",
+                  "help/scene-variants",
+                  "help/custom-scene",
+                  "help/multiple-products",
+                  "help/edit-with-ai",
+                  "help/saved-settings",
+                  "help/uncensored",
+                  "help/download-images"
+                ]
+              },
+              {
+                "group": "Characters",
+                "icon": "user",
+                "pages": [
+                  "help/characters",
+                  "help/body-types",
+                  "help/own-character"
+                ]
+              },
+              {
+                "group": "Video",
+                "icon": "video",
+                "pages": [
+                  "help/create-video"
+                ]
+              },
+              {
+                "group": "Product content",
+                "icon": "file-text",
+                "pages": [
+                  "help/product-description",
+                  "help/brand-info"
+                ]
+              },
+              {
+                "group": "Credits and billing",
+                "icon": "wallet",
+                "pages": [
+                  "help/how-credits-work",
+                  "help/buy-credits",
+                  "help/credits-expire",
+                  "help/failed-generation-credits",
+                  "help/invoices"
+                ]
+              },
+              {
+                "group": "Store integrations",
+                "icon": "store",
+                "pages": [
+                  "help/shopify",
+                  "help/ikas",
+                  "help/trendyol",
+                  "help/other-platforms",
+                  "help/ai-assistants"
+                ]
+              },
+              {
+                "group": "Account and privacy",
+                "icon": "shield",
+                "pages": [
+                  "help/photos-training",
+                  "help/commercial-use",
+                  "help/delete-account"
+                ]
+              },
+              {
+                "group": "Troubleshooting",
+                "icon": "life-buoy",
+                "pages": [
+                  "help/product-looks-different",
+                  "help/generation-failed",
+                  "help/generation-taking-long",
+                  "help/store-upload-failed",
+                  "help/no-characters",
+                  "help/contact"
+                ]
+              },
+              {
+                "group": "Affiliate program",
+                "icon": "handshake",
+                "pages": [
+                  "help/affiliate-program"
+                ]
+              }
+            ]
           }
         ]
       },

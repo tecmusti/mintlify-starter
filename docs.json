@@ -133,7 +133,59 @@
             ]
           },
           {
-            "tab": "Help Center"
+            "tab": "Help Center",
+            "groups": [
+              {
+                "group": "Get started",
+                "icon": "rocket",
+                "pages": []
+              },
+              {
+                "group": "Images",
+                "icon": "image",
+                "pages": []
+              },
+              {
+                "group": "Characters",
+                "icon": "user",
+                "pages": []
+              },
+              {
+                "group": "Video",
+                "icon": "video",
+                "pages": []
+              },
+              {
+                "group": "Product content",
+                "icon": "file-text",
+                "pages": []
+              },
+              {
+                "group": "Credits and billing",
+                "icon": "wallet",
+                "pages": []
+              },
+              {
+                "group": "Store integrations",
+                "icon": "store",
+                "pages": []
+              },
+              {
+                "group": "Account and privacy",
+                "icon": "shield",
+                "pages": []
+              },
+              {
+                "group": "Troubleshooting",
+                "icon": "life-buoy",
+                "pages": []
+              },
+              {
+                "group": "Affiliate program",
+                "icon": "handshake",
+                "pages": []
+              }
+            ]
           }
         ]
       },

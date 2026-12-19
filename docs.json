@@ -138,7 +138,13 @@
               {
                 "group": "Get started",
                 "icon": "rocket",
-                "pages": []
+                "pages": [
+                  "help/what-is-estudjo",
+                  "help/create-account",
+                  "help/first-image",
+                  "help/best-input-photos",
+                  "help/choose-model"
+                ]
               },
               {
                 "group": "Images",

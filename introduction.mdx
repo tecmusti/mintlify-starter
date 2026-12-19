@@ -95,7 +95,8 @@ estudjo is a REST API that turns your product photos into studio-quality marketi
 | `GET` | [`/generations`](/api/generations/history) | List past generations with their credit ledger |
 | `GET` | [`/generations/jobs`](/api/generations/jobs) | List generations grouped with their regenerations |
 | `GET` | [`/generations/files/{fileId}`](/api/generations/file) | Get one output file's details |
-| `GET` | [`/scenes`](/api/scenes/list) | List predefined and your own scenes |
+| `GET` | [`/scenes/search`](/api/scenes/list) | Search predefined scenes with filters and facet counts |
+| `GET` | [`/scenes?type=user_created`](/api/scenes/mine) | List your own scenes |
 | `GET` | [`/scenes/{scene_id}`](/api/scenes/get) | Retrieve one of your scenes |
 | `POST` | [`/scenes`](/api/scenes/create) | Create a custom scene |
 | `PUT` | [`/scenes/{scene_id}`](/api/scenes/update) | Update one of your scenes |

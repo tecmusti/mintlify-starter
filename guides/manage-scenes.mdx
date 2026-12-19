@@ -9,15 +9,15 @@ Custom scenes let you define reusable prompt templates scoped to specific AI mod
 ## Scene Management Flow
 
 <Steps>
-  <Step title="List available scenes">
-    Retrieve all scenes available to your account, including both predefined scenes provided by estudjo and any scenes you have created.
+  <Step title="List your scenes">
+    Retrieve the scenes you have created.
 
     ```bash
-    curl https://api.estudjo.com/scenes \
+    curl 'https://api.estudjo.com/scenes?type=user_created' \
       -H 'X-Api-Key: YOUR_API_KEY'
     ```
 
-    Each entry in the response includes `name` (a language-code → translated-name map), `scene_id`, `type` (`predefined` or `user_created`), `tool`, `preview_image`, `previews`, and `characters`. A scene with several variants appears once per variant, each with its own `scene_id`. Add `?type=user_created` to list only your own scenes.
+    Each entry in the response includes `name` (a language-code → name map), `scene_id`, `type`, `tool`, `preview_image`, `previews`, and `characters`. See [List Your Scenes](/api/scenes/mine) for filters. To find predefined scenes provided by estudjo, use [GET /scenes/search](/api/scenes/list).
   </Step>
   <Step title="Inspect a scene">
     To view the full details of a scene you created — including its `description` and `prompt` — fetch it by ID. This endpoint is only available for `user_created` scenes.

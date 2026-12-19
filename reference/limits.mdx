@@ -11,7 +11,10 @@ The estudjo API enforces a small set of hard limits. Keep these in mind when des
 | Limit | Value | Applies to |
 |---|---|---|
 | Generation history page size | 1–250 (default 250) | `GET /generations ?limit=` |
-| Scenes list page size | 1–250 (default 250) | `GET /scenes ?limit=` |
+| Scene search page size | 1–250 scenes (default 250) | `GET /scenes/search ?limit=` |
+| Scene search text | Up to 100 characters | `GET /scenes/search ?q=` |
+| Your scenes page size | 1–250 (default 250) | `GET /scenes ?limit=` |
+| Scene variable value | Up to 500 characters each | `variables` in `POST /generate` |
 | Scene name length | 5–255 characters | `POST /scenes`, `PUT /scenes/{id}` |
 | Scene description maximum length | 255 characters | `POST /scenes`, `PUT /scenes/{id}` |
 | Typical generation completion | 10–100 seconds (image/video); up to ~1 minute (text) | Poll `GET /status` or use `callBackUrl` |
@@ -25,7 +28,7 @@ The estudjo API enforces a small set of hard limits. Keep these in mind when des
 
 ## Pagination
 
-Both `GET /generations` and `GET /scenes` return a `per_page` field in the response — always use this value for pagination math instead of assuming the default.
+`GET /generations`, `GET /scenes/search` and `GET /scenes` return a `per_page` field in the response — always use this value for pagination math instead of assuming the default.
 
 An out-of-range page returns an **empty `generations` / `scenes` array** (not an error), with `total` still populated.
 

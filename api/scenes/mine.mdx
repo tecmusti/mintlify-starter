@@ -1,0 +1,142 @@
+---
+title: "List Your Own Scenes with GET /scenes"
+sidebarTitle: "List Your Scenes"
+description: "GET /scenes?type=user_created: list the scenes you created. Filter by tool, category or model. Returns each scene's scene_id, name, tool, previews and characters."
+keywords:
+  - "scenes"
+  - "user_created"
+  - "my scenes"
+  - "custom scenes"
+  - "list"
+---
+
+GET /scenes with `type=user_created` lists the scenes you created with [POST /scenes](/api/scenes/create). Each item's `scene_id` is what you pass as `scene` in [POST /generate](/api/generations/generate) and use with the [get](/api/scenes/get), [update](/api/scenes/update) and [delete](/api/scenes/delete) endpoints. To find predefined scenes, use [GET /scenes/search](/api/scenes/list), which has shot filters and facet counts.
+
+## Endpoint
+
+<ParamField header="X-Api-Key" type="string" required>
+  Your API key.
+</ParamField>
+
+```text
+GET https://api.estudjo.com/scenes?type=user_created
+```
+
+## Query parameters
+
+<ParamField query="type" type="string" required>
+  Pass `user_created` to list only your own scenes. Without it, predefined scenes are listed too. Any other value returns `400`.
+</ParamField>
+
+<ParamField query="tool" type="string">
+  Only scenes for this kind of generation, such as `image` or `video`. An unknown value returns `400 invalid_input`.
+</ParamField>
+
+<ParamField query="category" type="string">
+  Filter by category slug (e.g. `womens-clothing`). An unknown slug returns `400 invalid_input`.
+</ParamField>
+
+<ParamField query="model" type="string">
+  Filter by full model identifier (e.g. `estudjo/economic`). URL-encode the slash as `%2F`. An unknown model returns `400 invalid_input`.
+</ParamField>
+
+<ParamField query="lang" type="string">
+  2-letter language code (e.g. `tr`). When set, `name` is returned as a single string in that language instead of the full language map. If a scene has no name in that language (or the code isn't a known language), English is used. If `lang` is not set, the `X-USER-LANG` header is used the same way.
+</ParamField>
+
+<ParamField query="page" type="integer">
+  Page number. Defaults to `1`.
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  Number of results per page. Accepted range: `1`–`250`. Defaults to `250`.
+</ParamField>
+
+## Example request
+
+```bash
+curl 'https://api.estudjo.com/scenes?type=user_created&tool=image&limit=50' \
+  -H 'X-Api-Key: YOUR_API_KEY'
+```
+
+## Response
+
+### 200: success
+
+```json
+{
+  "success": true,
+  "data": {
+    "scenes": [
+      {
+        "name": { "en": "Grand Historic Interior" },
+        "scene_id": "59b4a671-1b90-453e-92c3-a28ceee177af",
+        "type": "user_created",
+        "tool": "image",
+        "preview_image": null,
+        "previews": [],
+        "characters": 0
+      }
+    ],
+    "page": 1,
+    "per_page": 50,
+    "total": 1
+  }
+}
+```
+
+<ResponseField name="scenes" type="array">
+  Your scenes matching the query, newest first. Empty when you have none.
+
+  <Expandable title="Scene object">
+    <ResponseField name="name" type="object | string">
+      A single string when `lang` or `X-USER-LANG` is given; otherwise a map of language code → name (e.g. `{ "en": "..." }`). Omitted for a scene with no name (rare).
+    </ResponseField>
+
+    <ResponseField name="scene_id" type="string">
+      UUID of the scene. Pass it as `scene` in `POST /generate`, and use it in the scene detail, update, and delete endpoints.
+    </ResponseField>
+
+    <ResponseField name="type" type="string">
+      Always `user_created` with this query.
+    </ResponseField>
+
+    <ResponseField name="tool" type="string">
+      Which kind of generation the scene is for, such as `image` or `video`.
+    </ResponseField>
+
+    <ResponseField name="preview_image" type="string | null">
+      URL of the main preview image, or `null` when the scene has none.
+    </ResponseField>
+
+    <ResponseField name="previews" type="array">
+      Example outputs for the scene, each with `category`, `model`, `image` and, for video scenes, `video`. `[]` when there are none. Narrowed by the `category` query parameter.
+    </ResponseField>
+
+    <ResponseField name="characters" type="integer">
+      How many character images the scene expects in the `characters` field of [POST /generate](/api/generations/generate). `0` means the scene doesn't use characters.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="page" type="integer">
+  The current page number.
+</ResponseField>
+
+<ResponseField name="per_page" type="integer">
+  The number of results per page used for this response.
+</ResponseField>
+
+<ResponseField name="total" type="integer">
+  Total number of your scenes matching the query across all pages.
+</ResponseField>
+
+<Info>
+  Requesting a page beyond the last one returns an empty `scenes` array, with `total` still populated. This is not an error.
+</Info>
+
+## Errors
+
+| Code | HTTP | Cause |
+| --- | --- | --- |
+| `invalid_input` | 400 | `page` is not a positive integer, `limit` is outside `1`–`250`, `type` is not `user_created`, or `category` / `model` / `tool` doesn't match a known category, model, or tool. |

@@ -1,10 +1,19 @@
 ---
-title: "List Scenes with GET /scenes Endpoint"
+title: "Search Scenes with GET /scenes/search"
 sidebarTitle: "List Scenes"
-description: "GET /scenes — list predefined and user-created scenes. Filter by category, model, or type. Returns scene_id, name, and type for each result."
+description: "GET /scenes/search: find predefined scenes by tool, category, model, shot facets and text. Returns facet counts and scenes with their variants and variables."
+keywords:
+  - "scenes"
+  - "search"
+  - "facets"
+  - "filters"
+  - "variants"
+  - "variables"
+  - "framing"
+  - "pose"
 ---
 
-GET /scenes returns both predefined (estudjo-provided) and user-created scenes. Some scenes come in several **variants** (for example different poses in the same setting); each variant is listed as its own item with its own `scene_id`, so you can pass it straight to `POST /generate`. Only `name`, `scene_id`, `type`, `tool`, `url`, `preview_image`, `previews`, and `characters` are returned here. Use [GET /scenes/\{scene_id\}](/api/scenes/get) for full details of your own scenes.
+GET /scenes/search is how you find **predefined** (estudjo-provided) scenes. Filter by tool, category, model, shot details such as framing or pose, and free text. Each response also carries **facets**: every filter value with the number of scenes it would return, so you can build a filter panel without extra calls. Each scene lists its **variants** (for example different poses in the same setting); pass a variant's `variant_id` as `scene` in [POST /generate](/api/generations/generate).
 
 ## Endpoint
 
@@ -13,29 +22,39 @@ GET /scenes returns both predefined (estudjo-provided) and user-created scenes. 
 </ParamField>
 
 ```text
-GET https://api.estudjo.com/scenes
+GET https://api.estudjo.com/scenes/search
 ```
 
-## Query Parameters
+## Query parameters
+
+Parameters that take several values accept them comma-separated or repeated: `category=lingerie,womens-clothing` is the same as `category=lingerie&category=womens-clothing`. Values within one filter are combined with OR; different filters are combined with AND. Unknown parameters are ignored.
+
+<ParamField query="tool" type="string">
+  Only scenes for this kind of generation, such as `image` or `video`. One value only: sending two returns `400 invalid_input`.
+</ParamField>
 
 <ParamField query="category" type="string">
-  Filter by category slug (e.g. `womens-clothing`). An unknown slug returns `400 invalid_input`.
+  One or more category slugs from [GET /categories](/api/categories/list) (e.g. `womens-clothing`). With a category filter, variants that aren't available for any of the requested categories are left out.
 </ParamField>
 
 <ParamField query="model" type="string">
-  Filter by full model identifier (e.g. `estudjo/economic-video`). URL-encode the slash as `%2F`. An unknown model returns `400 invalid_input`.
+  One or more model identifiers from [GET /models](/api/models/list) (e.g. `estudjo/plus`). URL-encode the slash as `%2F`.
 </ParamField>
 
-<ParamField query="tool" type="string">
-  Only scenes for this kind of generation: `image`, `video`, `text`, or `scrape`. Use `image` for scenes to pass to an image generation and `video` for a video generation. An unknown value returns `400 invalid_input`.
+<ParamField query="{axis}" type="string">
+  Shot filters, one parameter per axis, each taking one or more of that axis's value keys: for example `framing=full_body,upper_body` or `stance=sitting`. The axes and their values are listed in the response's `facets` (today: `framing`, `angle`, `stance`, `style`, `quantity` and `placement`). Axis filters apply per variant: a scene matches only when one of its variants matches every axis filter at once.
+</ParamField>
+
+<ParamField query="q" type="string">
+  Free text, up to 100 characters. Every word must appear in the scene's or the variant's name or search tags, in the `lang` language or in English. Case and accents are ignored (`isik` finds "Işık"). A word found in the scene name matches all of its variants; a word found in a variant name matches only that variant.
 </ParamField>
 
 <ParamField query="lang" type="string">
-  2-letter language code (e.g. `tr`). When set, `name` is returned as a single string in that language instead of the full language map, and each `url` uses that language. If a scene has no name in that language (or the code isn't a known language), English is used for both. If `lang` is not set, the `X-USER-LANG` header is used the same way.
+  2-letter language code (e.g. `tr`) for names, labels and each scene's `url`. Falls back to the `X-USER-LANG` header, then English. An unknown code uses English.
 </ParamField>
 
-<ParamField query="type" type="string">
-  Pass `user_created` to list only your own scenes. Any other value returns `400`.
+<ParamField query="sort" type="string">
+  `sort` (estudjo's curated order), `date_created_desc` (newest first) or `date_created_asc` (oldest first). Defaults to curated order; when exactly one `category` is given, that category's own scene order comes first.
 </ParamField>
 
 <ParamField query="page" type="integer">
@@ -43,133 +62,312 @@ GET https://api.estudjo.com/scenes
 </ParamField>
 
 <ParamField query="limit" type="integer">
-  Number of results per page. Accepted range: `1`–`250`. Defaults to `250`.
+  Scenes per page. Accepted range: `1`–`250`. Defaults to `250`.
 </ParamField>
 
-## Example Request
+## Example request
 
 ```bash
-curl 'https://api.estudjo.com/scenes?category=womens-clothing&tool=image&limit=50' \
+curl 'https://api.estudjo.com/scenes/search?tool=image&category=womens-clothing&lang=en&limit=1' \
   -H 'X-Api-Key: YOUR_API_KEY'
 ```
 
 ## Response
 
-### 200 — Success
+### 200: success
+
+The example is shortened: real responses list every facet value and every variant.
 
 ```json
 {
   "success": true,
   "data": {
-    "scenes": [
+    "page": 1,
+    "per_page": 1,
+    "total": 72,
+    "total_variants": 508,
+    "facets": [
       {
-        "name": { "en": "Bedroom Morning Routine – Seated On Bed", "tr": "Sabah Rutini – Yatakta Oturuş" },
-        "scene_id": "54fde974-7b3a-4cda-bec3-b82aed8ddb32",
-        "type": "predefined",
-        "tool": "video",
-        "url": "https://www.estudjo.com/en/scenes/video-bedroom-morning-routine",
-        "preview_image": "https://files.estudjo.com/assets/fefda6be-52ed-4dfa-b688-c1788c9803d1.jpeg",
-        "previews": [
-          {
-            "category": "lingerie",
-            "model": "estudjo/economic-video",
-            "image": "https://files.estudjo.com/assets/fefda6be-52ed-4dfa-b688-c1788c9803d1.jpeg",
-            "video": "https://files.estudjo.com/assets/002fbef1-7933-4253-bb21-24c846c91552.mp4"
-          }
-        ],
-        "characters": 1
+        "key": "tool",
+        "multiple": false,
+        "values": [
+          { "key": "image", "name": "Image Generation", "count": 72, "selected": true },
+          { "key": "video", "name": "Video Generation", "count": 8, "selected": false }
+        ]
       },
       {
-        "name": { "en": "Grand Historic Interior" },
-        "scene_id": "59b4a671-1b90-453e-92c3-a28ceee177af",
-        "type": "user_created",
-        "tool": "image",
-        "preview_image": null,
-        "previews": [],
-        "characters": 0
+        "key": "category",
+        "multiple": true,
+        "values": [
+          { "key": "womens-clothing", "name": "Women's Clothing", "count": 72, "selected": true },
+          { "key": "womens-shoes", "name": "Women's Shoes", "count": 45, "selected": false }
+        ]
+      },
+      {
+        "key": "model",
+        "multiple": true,
+        "values": [
+          { "key": "estudjo/economic", "count": 72, "selected": false },
+          { "key": "estudjo/plus", "count": 72, "selected": false }
+        ]
+      },
+      {
+        "key": "stance",
+        "name": "Pose",
+        "multiple": true,
+        "values": [
+          { "key": "standing", "name": "Standing", "count": 72, "selected": false },
+          { "key": "sitting", "name": "Sitting", "count": 44, "selected": false }
+        ]
       }
     ],
-    "page": 1,
-    "per_page": 250,
-    "total": 2
+    "scenes": [
+      {
+        "scene_id": "b488758f-a28a-4658-8a65-35f03cbf4660",
+        "name": "The New Year's Eve Soirée",
+        "characters": 1,
+        "preview_image": "https://files.estudjo.com/assets/holiday-glamour-party-decorating-the-tree-festive-touch-7795__optimized.jpeg",
+        "preview_thumbnail": "https://files.estudjo.com/assets/holiday-glamour-party-decorating-the-tree-festive-touch-7795__thumbnail.jpeg",
+        "tool": "image",
+        "url": "https://www.estudjo.com/en/scenes/the-new-years-eve-soiree",
+        "variants": [
+          {
+            "variant_id": "1d0e0760-5dbd-4d2f-b554-6d107180b79b",
+            "name": "Decorating the Tree / Festive Touch",
+            "matched": true,
+            "is_default": true,
+            "variables": [
+              {
+                "key": "tree_decor_theme__695",
+                "type": "select",
+                "label": "Tree Decoration Theme",
+                "placeholder": "Select tree decor theme",
+                "default_value": "",
+                "options": [
+                  { "selected": true, "label": "Champagne & Gold Shimmer (Recommended)" },
+                  { "selected": false, "label": "Frosted Snow & Crystal Silver" }
+                ]
+              }
+            ],
+            "previews": [
+              {
+                "category": "womens-clothing",
+                "model": "estudjo/plus",
+                "image": "https://files.estudjo.com/assets/holiday-glamour-party-decorating-the-tree-festive-touch-7795__optimized.jpeg",
+                "thumbnail": "https://files.estudjo.com/assets/holiday-glamour-party-decorating-the-tree-festive-touch-7795__thumbnail.jpeg"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 }
 ```
 
-<ResponseField name="scenes" type="array">
-  Array of scene objects matching your query.
+<ResponseField name="page" type="integer">
+  The current page number.
+</ResponseField>
 
-  <Expandable title="Scene object">
-    <ResponseField name="name" type="object | string">
-      A single string when `lang` or `X-USER-LANG` is given; otherwise a map of language code → translated name (e.g. `{ "en": "...", "tr": "..." }`). For a scene with several variants it reads `"Scene name – Variant name"`; for a single-variant scene it is just the scene name. Omitted entirely for a scene with no translations (rare).
+<ResponseField name="per_page" type="integer">
+  Scenes per page used for this response.
+</ResponseField>
+
+<ResponseField name="total" type="integer">
+  Number of scenes matching the query across all pages.
+</ResponseField>
+
+<ResponseField name="total_variants" type="integer">
+  Number of variants with `matched: true` across all matching scenes, not just this page.
+</ResponseField>
+
+<ResponseField name="facets" type="array">
+  The filters you can apply, in order: `tool`, `category`, `model`, then the shot axes.
+
+  <Expandable title="Facet object">
+    <ResponseField name="key" type="string">
+      The query parameter name for this filter (`tool`, `category`, `model`, or an axis such as `framing`).
     </ResponseField>
 
-    <ResponseField name="scene_id" type="string">
-      UUID identifying this scene variant. Pass it as `scene` in `POST /generate`, and use it in the scene detail, update, and delete endpoints.
+    <ResponseField name="name" type="string">
+      Display name of the axis in the `lang` language. Present only on axis facets.
     </ResponseField>
 
-    <ResponseField name="type" type="string">
-      Either `predefined` (estudjo-provided) or `user_created` (owned by your account).
+    <ResponseField name="multiple" type="boolean">
+      Whether the filter accepts several values. `false` only for `tool`.
     </ResponseField>
 
-    <ResponseField name="tool" type="string">
-      Which kind of generation the scene is for: `image`, `video`, `text`, or `scrape`.
-    </ResponseField>
+    <ResponseField name="values" type="array">
+      The values you can send for this filter.
 
-    <ResponseField name="url" type="string">
-      Link to the scene's page on estudjo.com, in the `lang` language (English by default). Present only for `predefined` scenes.
-    </ResponseField>
-
-    <ResponseField name="preview_image" type="string | null">
-      URL of the main preview image: the first preview's `image`, or the scene's own preview image when the variant has no previews. `null` if neither exists.
-    </ResponseField>
-
-    <ResponseField name="previews" type="array">
-      Example outputs for the scene, in display order. `[]` when there are none. Narrowed by the `category` query parameter (but not by `model`).
-
-      <Expandable title="Preview object">
-        <ResponseField name="image" type="string">
-          Preview image URL.
+      <Expandable title="Value object">
+        <ResponseField name="key" type="string">
+          The value to send in the query parameter.
         </ResponseField>
 
-        <ResponseField name="video" type="string">
-          Preview video URL. Present only when the preview has a video (video scenes); omitted otherwise.
+        <ResponseField name="name" type="string">
+          Display name in the `lang` language. Omitted for model values: the `key` is the model identifier.
         </ResponseField>
 
-        <ResponseField name="category" type="string">
-          Category slug the preview was made for.
+        <ResponseField name="count" type="integer">
+          Number of scenes you would get by selecting this value, with every other active filter still applied (a facet's own selection is ignored, so you can see what adding another value would give).
         </ResponseField>
 
-        <ResponseField name="model" type="string">
-          Model identifier the preview was made with.
+        <ResponseField name="selected" type="boolean">
+          Whether this value is in the current query. A selected value is always listed, even with a count of `0`, so you can clear it.
         </ResponseField>
       </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="scenes" type="array">
+  Predefined scenes matching the query. Your own scenes are not included.
+
+  <Expandable title="Scene object">
+    <ResponseField name="scene_id" type="string">
+      The scene's own UUID. It identifies the scene in this list; to generate, pass a variant's `variant_id` instead.
+    </ResponseField>
+
+    <ResponseField name="name" type="string">
+      Scene name in the `lang` language.
     </ResponseField>
 
     <ResponseField name="characters" type="integer">
       How many character images the scene expects in the `characters` field of [POST /generate](/api/generations/generate). `0` means the scene doesn't use characters.
     </ResponseField>
+
+    <ResponseField name="preview_image" type="string | null">
+      URL of the best matching preview image: one made for a selected category, preferring matched variants, the default variant, and a selected model. Falls back to the scene's own preview image.
+    </ResponseField>
+
+    <ResponseField name="preview_thumbnail" type="string | null">
+      Smaller version of `preview_image`. May be the same URL when no smaller version exists.
+    </ResponseField>
+
+    <ResponseField name="tool" type="string">
+      The kind of generation the scene is for. When `tool` is in the query, this is that tool.
+    </ResponseField>
+
+    <ResponseField name="url" type="string">
+      Link to the scene's page on estudjo.com, in the `lang` language.
+    </ResponseField>
+
+    <ResponseField name="variants" type="array">
+      Every variant of the scene: matched variants first, then the others, each group in display order.
+
+      <Expandable title="Variant object">
+        <ResponseField name="variant_id" type="string">
+          UUID to pass as `scene` in [POST /generate](/api/generations/generate).
+        </ResponseField>
+
+        <ResponseField name="name" type="string">
+          Variant name in the `lang` language (e.g. a pose or camera angle). Omitted when the variant has no name.
+        </ResponseField>
+
+        <ResponseField name="matched" type="boolean">
+          Whether this variant matches `q` and every axis filter. Always `true` when neither is set.
+        </ResponseField>
+
+        <ResponseField name="is_default" type="boolean">
+          Whether this is the scene's default variant.
+        </ResponseField>
+
+        <ResponseField name="variables" type="array">
+          Details you can choose for this variant, such as a box color. `[]` when there are none. Pass your choices as `variables` in [POST /generate](/api/generations/generate); any you leave out use their default. See [Variables](#variables).
+
+          <Expandable title="Variable object">
+            <ResponseField name="key" type="string">
+              Key to use in the `variables` object of `POST /generate`.
+            </ResponseField>
+
+            <ResponseField name="type" type="string">
+              `text`, `textarea`, `select` or `combo`.
+            </ResponseField>
+
+            <ResponseField name="label" type="string">
+              Field label in the `lang` language.
+            </ResponseField>
+
+            <ResponseField name="placeholder" type="string">
+              Placeholder text in the `lang` language.
+            </ResponseField>
+
+            <ResponseField name="default_value" type="string">
+              Default for `text` and `textarea`. Always `""` for `select` and `combo`, whose default is the option with `selected: true`.
+            </ResponseField>
+
+            <ResponseField name="options" type="array">
+              Choices for `select` and `combo`, each `{ "selected": boolean, "label": string }`. `[]` for `text` and `textarea`.
+            </ResponseField>
+          </Expandable>
+        </ResponseField>
+
+        <ResponseField name="previews" type="array">
+          Example outputs for this variant, narrowed to the selected categories and models. When none match, one other preview of the variant is returned instead; its `category` and `model` show that it doesn't match. `[]` only when the variant has no previews.
+
+          <Expandable title="Preview object">
+            <ResponseField name="category" type="string">
+              Category slug the preview was made for.
+            </ResponseField>
+
+            <ResponseField name="model" type="string">
+              Model identifier the preview was made with.
+            </ResponseField>
+
+            <ResponseField name="image" type="string">
+              Preview image URL.
+            </ResponseField>
+
+            <ResponseField name="thumbnail" type="string">
+              Smaller version of `image`. May be the same URL.
+            </ResponseField>
+
+            <ResponseField name="video" type="string">
+              Preview video URL. Present only when the preview has a video (video scenes).
+            </ResponseField>
+          </Expandable>
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
   </Expandable>
 </ResponseField>
 
-<ResponseField name="page" type="integer">
-  The current page number returned.
-</ResponseField>
-
-<ResponseField name="per_page" type="integer">
-  The number of results per page used for this response.
-</ResponseField>
-
-<ResponseField name="total" type="integer">
-  Total number of items (scene variants) matching the query across all pages.
-</ResponseField>
-
 <Info>
-  Requesting a page number beyond the last page returns an empty `scenes` array — `total` is still populated with the full count. This is not treated as an error.
+  Requesting a page beyond the last one returns an empty `scenes` array, with `total` and `facets` still populated. This is not an error.
 </Info>
+
+## Variables
+
+Some variants have variables. Send your choices in the `variables` object of [POST /generate](/api/generations/generate), keyed by the variable's `key`. Values are strings of up to 500 characters.
+
+| Type | What to send |
+| --- | --- |
+| `text`, `textarea` | Any text. It is used as typed; line breaks are kept. `textarea` only tells your UI to show a multi-line field. |
+| `select` | One of the option labels, in any language. A value that matches no option is ignored and the default is used. |
+| `combo` | One of the option labels, or your own text, which is used as typed. |
+
+Variables you leave out use their default: the `default_value` for `text` and `textarea`, the `selected` option for `select` and `combo`.
+
+Variables can differ by category and model, so search with the `category` and `model` you will generate with.
+
+```bash
+curl -X POST https://api.estudjo.com/generate \
+  -H 'X-Api-Key: YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "estudjo/plus",
+    "category": "womens-clothing",
+    "aspect-ratio": "1:1",
+    "resolution": "1K",
+    "scene": "1d0e0760-5dbd-4d2f-b554-6d107180b79b",
+    "variables": { "tree_decor_theme__695": "Frosted Snow & Crystal Silver" },
+    "image_urls": ["https://static.example.com/thumb/product-86713.jpg"]
+  }'
+```
 
 ## Errors
 
 | Code | HTTP | Cause |
 | --- | --- | --- |
-| `invalid_input` | 400 | `page` is not a positive integer, `limit` is outside `1`–`250`, `type` is not `user_created`, or `category` / `model` / `tool` doesn't match a known category, model, or tool. |
+| `invalid_input` | 400 | More than one `tool`; an unknown `tool`, `category` or `model`; an axis value that isn't on that axis (e.g. `framing=front`); `q` longer than 100 characters; `sort` not one of the three values; `page` not a positive integer; or `limit` outside `1`–`250`. |

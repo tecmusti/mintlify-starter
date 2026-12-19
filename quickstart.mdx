@@ -25,42 +25,48 @@ This guide walks you through the complete estudjo workflow — from getting your
     The `balance` field shows your remaining credits. Top up from the estudjo dashboard if needed.
   </Step>
   <Step title="Browse available scenes">
-    Scenes are prompt templates that define the visual style of your output. Fetch the first page to find a scene ID you'd like to use:
+    Scenes are prompt templates that define the visual style of your output. Search the predefined scenes for your product's category and the kind of generation you want:
 
     ```bash
-    curl 'https://api.estudjo.com/scenes?limit=10' \
+    curl 'https://api.estudjo.com/scenes/search?tool=image&category=womens-clothing&lang=en&limit=10' \
       -H 'X-Api-Key: YOUR_API_KEY'
     ```
+
+    The response (shortened here) lists matching scenes, each with its variants, plus `facets` you can use to narrow the search further:
 
     ```json
     {
       "success": true,
       "data": {
-    	"page": 1,
-    	"per_page": 10,
-    	"total": 120,
-    	"scenes": [
-    	    {
-    	      "scene_id": "59b4a671-1b90-453e-92c3-a28ceee177af",
-    	      "name": { "en": "Clean White Studio", "tr": "Temiz Beyaz Stüdyo" },
-    	      "type": "predefined",
-    	      "characters": 0
-    	    },
-    	    {
-    	      "scene_id": "a3f12c88-4d71-4b0e-b901-d9e73bc44021",
-    	      "name": { "en": "Outdoor Lifestyle" },
-    	      "type": "user_created",
-    	      "characters": 0
-    	    }
-      	]
-       }
+        "page": 1,
+        "per_page": 10,
+        "total": 72,
+        "total_variants": 508,
+        "facets": [],
+        "scenes": [
+          {
+            "scene_id": "b488758f-a28a-4658-8a65-35f03cbf4660",
+            "name": "The New Year's Eve Soirée",
+            "characters": 1,
+            "tool": "image",
+            "variants": [
+              {
+                "variant_id": "1d0e0760-5dbd-4d2f-b554-6d107180b79b",
+                "name": "Decorating the Tree / Festive Touch",
+                "matched": true,
+                "is_default": true
+              }
+            ]
+          }
+        ]
+      }
     }
     ```
 
-    Note the `scene_id` of whichever scene matches your product category — you'll use it in the next step.
+    Note the `variant_id` of the variant you want to use. You'll pass it as `scene` in the next step. See [Search Scenes](/api/scenes/list) for all filters.
   </Step>
   <Step title="Queue a generation">
-    Submit your product image URL along with the model, category, and scene you chose:
+    Submit your product image URL along with the model, category, and the scene variant you chose:
 
     ```bash
     curl -X POST https://api.estudjo.com/generate \
@@ -71,7 +77,7 @@ This guide walks you through the complete estudjo workflow — from getting your
         "category": "womens-clothing",
         "aspect-ratio": "1:1",
         "resolution": "1K",
-        "scene": "59b4a671-1b90-453e-92c3-a28ceee177af",
+        "scene": "1d0e0760-5dbd-4d2f-b554-6d107180b79b",
         "image_urls": ["https://static.example.com/thumb/product-86713.jpg"]
       }'
     ```

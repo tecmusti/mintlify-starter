@@ -4,7 +4,7 @@ sidebarTitle: "Create Scene"
 description: "POST /scenes — create a user-owned scene in estudjo. Specify models, categories, a name, and a prompt template. Returns the new scene_id."
 ---
 
-Create a new user-owned scene in your estudjo account. Once created, the scene becomes available for use in generations and will appear in your [GET /scenes](/api/scenes/list) results with `type: user_created`. The `scene_id` is always assigned server-side.
+Create a new user-owned scene in your estudjo account. Once created, the scene becomes available for use in generations and appears in [GET /scenes?type=user_created](/api/scenes/mine). The `scene_id` is always assigned server-side.
 
 ## Endpoint
 

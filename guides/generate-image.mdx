@@ -12,7 +12,7 @@ Before you call `/generate`, make sure you have:
 
 - An **API key** — passed in every request as the `X-Api-Key` header
 - A **product image** hosted at a publicly accessible URL
-- A **`scene_id`** — retrieve one from `GET /scenes` (see [Manage Scenes](/guides/manage-scenes)) — **or** your own `prompt`
+- A **scene**: a `variant_id` from [GET /scenes/search](/api/scenes/list), or the `scene_id` of one of [your own scenes](/api/scenes/mine) (see [Manage Scenes](/guides/manage-scenes)). **Or** your own `prompt`
 
 ## Required Fields
 
@@ -44,6 +44,8 @@ Pass **`prompt`** to skip scenes entirely. When `prompt` is set, `category` and 
 ```
 
 ## Optional Fields
+
+**`variables`**: your choices for the scene variant's variables, as `{ "key": "value" }` strings. Each variant lists its variables in [GET /scenes/search](/api/scenes/list#variables); any you leave out use their default.
 
 **`additional_data`** — a flat object of `string:string` pairs that are injected into the generation prompt as `key:value` lines. Use this to provide product-specific context such as names, materials, or colours. Omitting the field, passing `{}`, or passing `null` all have the same effect: no extra data is added.
 

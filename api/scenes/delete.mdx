@@ -4,7 +4,7 @@ sidebarTitle: "Delete Scene"
 description: "DELETE /scenes/{scene_id} — soft-delete (archive) a user-created estudjo scene. Archived scenes cannot be used in generations and cannot be restored."
 ---
 
-Archiving a scene removes it from [GET /scenes](/api/scenes/list) and prevents it from being used in new generations. This is a **soft delete** — the scene data is retained internally but is permanently inaccessible through the API.
+Archiving a scene removes it from [GET /scenes](/api/scenes/mine) and prevents it from being used in new generations. This is a **soft delete** — the scene data is retained internally but is permanently inaccessible through the API.
 
 ## Endpoint
 

@@ -172,12 +172,17 @@
               {
                 "group": "Video",
                 "icon": "video",
-                "pages": []
+                "pages": [
+                  "help/create-video"
+                ]
               },
               {
                 "group": "Product content",
                 "icon": "file-text",
-                "pages": []
+                "pages": [
+                  "help/product-description",
+                  "help/brand-info"
+                ]
               },
               {
                 "group": "Credits and billing",

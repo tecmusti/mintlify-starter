@@ -12,118 +12,139 @@
     "dark": "/images/estudjo-icon-logo.png"
   },
   "navigation": {
-    "tabs": [
+    "languages": [
       {
-        "tab": "Guides",
-        "groups": [
+        "language": "en",
+        "tabs": [
           {
-            "group": "Get Started",
-            "pages": [
-              "introduction",
-              "quickstart",
-              "authentication"
+            "tab": "Guides",
+            "groups": [
+              {
+                "group": "Get Started",
+                "pages": [
+                  "introduction",
+                  "quickstart",
+                  "authentication"
+                ]
+              },
+              {
+                "group": "Core Concepts",
+                "pages": [
+                  "concepts/response-format",
+                  "concepts/scenes",
+                  "concepts/credits"
+                ]
+              },
+              {
+                "group": "How-To Guides",
+                "pages": [
+                  "guides/generate-image",
+                  "guides/generate-video",
+                  "guides/poll-status",
+                  "guides/manage-scenes",
+                  "guides/callbacks"
+                ]
+              },
+              {
+                "group": "Reference",
+                "pages": [
+                  "reference/limits",
+                  "reference/error-codes"
+                ]
+              }
             ]
           },
           {
-            "group": "Core Concepts",
-            "pages": [
-              "concepts/response-format",
-              "concepts/scenes",
-              "concepts/credits"
+            "tab": "MCP Server",
+            "groups": [
+              {
+                "group": "Get started",
+                "icon": "bot",
+                "pages": [
+                  "mcp/overview",
+                  "mcp/connect",
+                  "mcp/tools"
+                ]
+              }
             ]
           },
           {
-            "group": "How-To Guides",
-            "pages": [
-              "guides/generate-image",
-              "guides/generate-video",
-              "guides/poll-status",
-              "guides/manage-scenes",
-              "guides/callbacks"
-            ]
-          },
-          {
-            "group": "Reference",
-            "pages": [
-              "reference/limits",
-              "reference/error-codes"
+            "tab": "API Reference",
+            "groups": [
+              {
+                "group": "Health",
+                "pages": [
+                  "api/health/healthz"
+                ]
+              },
+              {
+                "group": "API Keys",
+                "pages": [
+                  "api/api-keys/create",
+                  "api/api-keys/list",
+                  "api/api-keys/revoke"
+                ]
+              },
+              {
+                "group": "Wallet",
+                "pages": [
+                  "api/wallet/balance"
+                ]
+              },
+              {
+                "group": "Catalog",
+                "pages": [
+                  "api/models/list",
+                  "api/categories/list"
+                ]
+              },
+              {
+                "group": "Generations",
+                "pages": [
+                  "api/generations/generate",
+                  "api/generations/regenerate",
+                  "api/generations/status",
+                  "api/generations/history",
+                  "api/generations/jobs",
+                  "api/generations/file"
+                ]
+              },
+              {
+                "group": "Scenes",
+                "pages": [
+                  "api/scenes/list",
+                  "api/scenes/get",
+                  "api/scenes/create",
+                  "api/scenes/update",
+                  "api/scenes/delete"
+                ]
+              },
+              {
+                "group": "Characters",
+                "pages": [
+                  "api/characters/list",
+                  "api/characters/mine",
+                  "api/characters/create",
+                  "api/characters/update",
+                  "api/characters/delete"
+                ]
+              }
             ]
           }
         ]
       },
       {
-        "tab": "MCP Server",
-        "groups": [
+        "language": "tr",
+        "tabs": [
           {
-            "group": "Get started",
-            "icon": "bot",
-            "pages": [
-              "mcp/overview",
-              "mcp/connect",
-              "mcp/tools"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "API Reference",
-        "groups": [
-          {
-            "group": "Health",
-            "pages": [
-              "api/health/healthz"
-            ]
-          },
-          {
-            "group": "API Keys",
-            "pages": [
-              "api/api-keys/create",
-              "api/api-keys/list",
-              "api/api-keys/revoke"
-            ]
-          },
-          {
-            "group": "Wallet",
-            "pages": [
-              "api/wallet/balance"
-            ]
-          },
-          {
-            "group": "Catalog",
-            "pages": [
-              "api/models/list",
-              "api/categories/list"
-            ]
-          },
-          {
-            "group": "Generations",
-            "pages": [
-              "api/generations/generate",
-              "api/generations/regenerate",
-              "api/generations/status",
-              "api/generations/history",
-              "api/generations/jobs",
-              "api/generations/file"
-            ]
-          },
-          {
-            "group": "Scenes",
-            "pages": [
-              "api/scenes/list",
-              "api/scenes/get",
-              "api/scenes/create",
-              "api/scenes/update",
-              "api/scenes/delete"
-            ]
-          },
-          {
-            "group": "Characters",
-            "pages": [
-              "api/characters/list",
-              "api/characters/mine",
-              "api/characters/create",
-              "api/characters/update",
-              "api/characters/delete"
+            "tab": "Rehberler",
+            "groups": [
+              {
+                "group": "Başlarken",
+                "pages": [
+                  "tr/introduction"
+                ]
+              }
             ]
           }
         ]

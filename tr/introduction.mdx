@@ -1,0 +1,108 @@
+---
+title: "estudjo'ya giriş: Temel kavramlar ve API'ye genel bakış"
+sidebarTitle: "Giriş"
+description: "estudjo, ürün fotoğraflarınızdan AI ile ürün görseli, ürün videosu ve ürün açıklaması üreten bir REST API'dir. Modelleri, sahneleri ve asenkron üretim akışını tanıyın."
+---
+
+estudjo, ürün fotoğraflarınızı stüdyo kalitesinde pazarlama görsellerine, kısa sinematik videolara ve yayınlamaya hazır ürün açıklamalarına dönüştüren bir REST API'dir. Pahalı çekimlere ya da elle metin yazmaya gerek kalmadan, ürün görseli URL'lerinizi bir sahneyle veya kendi prompt'unuzla birlikte gönderirsiniz; gerisini estudjo'nun AI modelleri halleder. Size dönen çıktı URL'lerini doğrudan mağazanıza, reklamlarınıza ya da CMS'inize indirip kullanabilirsiniz.
+
+<Card title="Sohbet etmeyi mi tercih edersiniz? estudjo'yu Claude'dan kullanın" icon="bot" horizontal href="/mcp/overview">
+  Claude'u MCP üzerinden estudjo'ya bağlayın; görsel üretin ve Shopify ya da ikas mağazanızı düz bir sohbetle güncelleyin.
+</Card>
+
+## Neler yapabilirsiniz
+
+<CardGroup cols={2}>
+  <Card title="Görsel üretimi" icon="image" href="/guides/generate-image">
+    Hazır sahnelerden, kendi özel sahnelerinizden veya serbest bir prompt'tan stüdyo kalitesinde ürün görselleri
+  </Card>
+
+  <Card title="Video üretimi" icon="video" href="/guides/generate-video">
+    Tek bir fotoğraftan kısa, sinematik ürün videoları
+  </Card>
+
+  <Card title="Ürün açıklamaları" icon="file-text" href="/api/generations/generate">
+    Ürün görsellerinizden ve marka dilinizden yola çıkarak istediğiniz dilde ürün metni
+  </Card>
+
+  <Card title="Modeller ve fiyatlandırma" icon="cpu" href="/api/models/list">
+    Her modelin desteklediği seçenekler ve kredi maliyeti, kategoriye göre önerilen modeller
+  </Card>
+
+  <Card title="Sahneler" icon="layers" href="/concepts/scenes">
+    Belirli model ve kategorilere bağlı, tekrar kullanılabilir prompt şablonları
+  </Card>
+
+  <Card title="Karakterler" icon="user" href="/api/characters/list">
+    İnsan içeren sahneler için hazır karakterler ve kendi karakterleriniz
+  </Card>
+
+  <Card title="Kredi cüzdanı" icon="wallet" href="/concepts/credits">
+    Ön ödemeli krediler: üretim sıraya alınırken ayrılır, üretim başarısız olursa iade edilir
+  </Card>
+
+  <Card title="Callback'ler" icon="webhook" href="/guides/callbacks">
+    Durumu sorgulamak yerine sonuçları sunucunuza POST olarak alın
+  </Card>
+</CardGroup>
+
+## Nasıl çalışır
+
+<Steps>
+  <Step title="Üretim isteği gönderin">
+    Ürün görseli URL'leriniz ve kullanmak istediğiniz modelle bir `POST /generate` isteği gönderin. Görsel ve video için görsel stili belirleyen bir sahne ya da kendi `prompt`'unuzu ekleyin. Görsel, video veya metin üretiminden hangisinin çalışacağını seçtiğiniz model belirler.
+  </Step>
+  <Step title="Bir task ID alın">
+    API hemen bir `task_id` ile yanıt verir. Üretim asenkron çalıştığı için isteğiniz asla beklemede kalmaz.
+  </Step>
+  <Step title="İlerlemeyi takip edin">
+    `status` değeri `completed` ya da `failed` olana kadar birkaç saniyede bir `GET /status?taskId={task_id}` çağırın. İsterseniz bir `callBackUrl` gönderin, sonucu estudjo size POST etsin.
+  </Step>
+  <Step title="Sonuçları kullanın">
+    `result_urls` dizisini okuyun: görsel ve video üretimlerinde görseller ve videolar, ürün açıklamalarında bir `.json` + `.md` çifti döner. Bu URL'ler herkese açık okunabilir ve **14 gün** saklanır; tutmak istediğiniz her şeyi indirin.
+  </Step>
+</Steps>
+
+<Note>
+  `GET /healthz` dışındaki tüm endpoint'ler `X-Api-Key` header'ı ister. Anahtar almak için [Authentication](/authentication) sayfasına bakın.
+</Note>
+
+<Tip>
+  Entegrasyonunuzla ilgili yardım mı lazım? [support@estudjo.com](mailto:support@estudjo.com) adresine yazın.
+</Tip>
+
+## Temel URL'ler
+
+|  | URL |
+| --- | --- |
+| Panel | [https://www.estudjo.com](https://www.estudjo.com) |
+| API | [https://api.estudjo.com](https://api.estudjo.com) |
+
+## Herkese açık API yüzeyi
+
+| Metot | Endpoint | Açıklama |
+| --- | --- | --- |
+| `GET` | [`/healthz`](/api/health/healthz) | Sağlık kontrolü (API anahtarı gerekmez) |
+| `POST` | [`/api-keys`](/api/api-keys/create) | Yeni API anahtarı oluştur |
+| `GET` | [`/api-keys`](/api/api-keys/list) | Hesabınızdaki tüm API anahtarlarını listele |
+| `DELETE` | [`/api-keys/{key_id}`](/api/api-keys/revoke) | Bir API anahtarını iptal et |
+| `GET` | [`/wallet/balance`](/api/wallet/balance) | Güncel kredi bakiyenizi getir |
+| `GET` | [`/models`](/api/models/list) | Modelleri, seçeneklerini ve fiyatlarını listele |
+| `GET` | [`/categories`](/api/categories/list) | Ürün kategorilerini ve önerilen modelleri listele |
+| `POST` | [`/generate`](/api/generations/generate) | Görsel, video veya metin üretimini sıraya al |
+| `GET` | [`/status`](/api/generations/status) | Bir üretimin durumunu `taskId` ile sorgula |
+| `POST` | [`/regenerate`](/api/generations/regenerate) | Bir görseli yeni bir prompt'la yeniden üret |
+| `GET` | [`/generations`](/api/generations/history) | Geçmiş üretimleri kredi hareketleriyle listele |
+| `GET` | [`/generations/jobs`](/api/generations/jobs) | Üretimleri yeniden üretimleriyle gruplayıp listele |
+| `GET` | [`/generations/files/{fileId}`](/api/generations/file) | Tek bir çıktı dosyasının detaylarını getir |
+| `GET` | [`/scenes`](/api/scenes/list) | Hazır sahneleri ve kendi sahnelerinizi listele |
+| `GET` | [`/scenes/{scene_id}`](/api/scenes/get) | Sahnelerinizden birini getir |
+| `POST` | [`/scenes`](/api/scenes/create) | Özel sahne oluştur |
+| `PUT` | [`/scenes/{scene_id}`](/api/scenes/update) | Sahnelerinizden birini güncelle |
+| `DELETE` | [`/scenes/{scene_id}`](/api/scenes/delete) | Sahnelerinizden birini arşive al |
+| `GET` | [`/characters`](/api/characters/list) | Hazır karakterleri ve kendi karakterlerinizi listele |
+| `GET` | [`/my/characters`](/api/characters/mine) | Yalnızca kendi karakterlerinizi listele |
+| `POST` | [`/characters`](/api/characters/create) | Bir görsel URL'sinden karakter oluştur |
+| `PUT` | [`/characters/{id}`](/api/characters/update) | Karakterlerinizden birini güncelle |
+| `DELETE` | [`/characters/{id}`](/api/characters/delete) | Karakterlerinizden birini sil |
+| `POST` | [`/mcp`](/mcp/overview) | Claude gibi AI ajanları için MCP sunucusu |

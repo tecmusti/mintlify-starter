@@ -163,7 +163,11 @@
               {
                 "group": "Characters",
                 "icon": "user",
-                "pages": []
+                "pages": [
+                  "help/characters",
+                  "help/body-types",
+                  "help/own-character"
+                ]
               },
               {
                 "group": "Video",

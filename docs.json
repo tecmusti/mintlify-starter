@@ -251,6 +251,110 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Yardım Merkezi",
+            "groups": [
+              {
+                "group": "Başlarken",
+                "icon": "rocket",
+                "pages": [
+                  "tr/help/what-is-estudjo",
+                  "tr/help/create-account",
+                  "tr/help/first-image",
+                  "tr/help/best-input-photos",
+                  "tr/help/choose-model"
+                ]
+              },
+              {
+                "group": "Görseller",
+                "icon": "image",
+                "pages": [
+                  "tr/help/find-scene",
+                  "tr/help/scene-variants",
+                  "tr/help/custom-scene",
+                  "tr/help/multiple-products",
+                  "tr/help/edit-with-ai",
+                  "tr/help/saved-settings",
+                  "tr/help/uncensored",
+                  "tr/help/download-images"
+                ]
+              },
+              {
+                "group": "Karakterler",
+                "icon": "user",
+                "pages": [
+                  "tr/help/characters",
+                  "tr/help/body-types",
+                  "tr/help/own-character"
+                ]
+              },
+              {
+                "group": "Video",
+                "icon": "video",
+                "pages": [
+                  "tr/help/create-video"
+                ]
+              },
+              {
+                "group": "Ürün içeriği",
+                "icon": "file-text",
+                "pages": [
+                  "tr/help/product-description",
+                  "tr/help/brand-info"
+                ]
+              },
+              {
+                "group": "Kredi ve ödeme",
+                "icon": "wallet",
+                "pages": [
+                  "tr/help/how-credits-work",
+                  "tr/help/buy-credits",
+                  "tr/help/credits-expire",
+                  "tr/help/failed-generation-credits",
+                  "tr/help/invoices"
+                ]
+              },
+              {
+                "group": "Mağaza entegrasyonları",
+                "icon": "store",
+                "pages": [
+                  "tr/help/shopify",
+                  "tr/help/ikas",
+                  "tr/help/trendyol",
+                  "tr/help/other-platforms",
+                  "tr/help/ai-assistants"
+                ]
+              },
+              {
+                "group": "Hesap ve gizlilik",
+                "icon": "shield",
+                "pages": [
+                  "tr/help/photos-training",
+                  "tr/help/commercial-use",
+                  "tr/help/delete-account"
+                ]
+              },
+              {
+                "group": "Sorun giderme",
+                "icon": "life-buoy",
+                "pages": [
+                  "tr/help/product-looks-different",
+                  "tr/help/generation-failed",
+                  "tr/help/generation-taking-long",
+                  "tr/help/store-upload-failed",
+                  "tr/help/no-characters",
+                  "tr/help/contact"
+                ]
+              },
+              {
+                "group": "Affiliate programı",
+                "icon": "handshake",
+                "pages": [
+                  "tr/help/affiliate-program"
+                ]
+              }
+            ]
           }
         ]
       }

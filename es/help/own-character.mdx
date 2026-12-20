@@ -1,0 +1,35 @@
+---
+title: "¿Puedo crear mi propio personaje?"
+sidebarTitle: "Tu propio personaje"
+description: "Crea tu propio personaje a partir de una foto, por ejemplo la cara de tu marca. Por ahora se hace con la API REST o el servidor MCP, y es gratis."
+keywords:
+  - "personaje propio"
+  - "personaje personalizado"
+  - "cara de la marca"
+  - "crear personaje"
+  - "cuadrícula"
+---
+
+Sí. Puedes crear tu propio personaje a partir de una foto, por ejemplo la cara de tu marca o una mascota. Por ahora los personajes se crean con la [API REST](/api/characters/create) o desde un asistente de IA como Claude mediante el [servidor MCP de estudjo](/mcp/overview). Crear un personaje es gratis.
+
+Tus personajes son privados: solo tú puedes verlos y usarlos.
+
+## Una imagen o varios tipos de cuerpo
+
+Un personaje que creas tiene por defecto una sola imagen y ningún tipo de cuerpo. Para darle tipos de cuerpo, usa una imagen en cuadrícula con varias tomas de la misma persona, una por celda:
+
+| Cuadrícula | Tipos de cuerpo |
+| --- | --- |
+| Una imagen | Ninguno |
+| Cuadrícula 2×2, 4 tomas | Delgado, Estándar, Curvy, XLarge |
+| Cuadrícula 3×2, 6 tomas | Los seis: de Delgado a 3XLarge |
+
+Las celdas se leen de izquierda a derecha y de arriba abajo. Pon primero el tipo de cuerpo más delgado.
+
+## Con un asistente de IA
+
+Si conectaste Claude a estudjo, puedes pedirlo con tus palabras, por ejemplo: "Crea un personaje llamado Lena a partir de esta foto". El asistente sube la foto y crea el personaje por ti. Consulta [Conecta Claude a estudjo](/mcp/connect).
+
+<Warning>
+  Usa solo fotos de personas que hayan dado su permiso o de personajes sobre los que tengas derechos.
+</Warning>

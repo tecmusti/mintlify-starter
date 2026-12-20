@@ -357,6 +357,115 @@
             ]
           }
         ]
+      },
+      {
+        "language": "es",
+        "tabs": [
+          {
+            "tab": "Centro de ayuda",
+            "groups": [
+              {
+                "group": "Primeros pasos",
+                "icon": "rocket",
+                "pages": [
+                  "es/help/what-is-estudjo",
+                  "es/help/create-account",
+                  "es/help/first-image",
+                  "es/help/best-input-photos",
+                  "es/help/choose-model"
+                ]
+              },
+              {
+                "group": "Imágenes",
+                "icon": "image",
+                "pages": [
+                  "es/help/find-scene",
+                  "es/help/scene-variants",
+                  "es/help/custom-scene",
+                  "es/help/multiple-products",
+                  "es/help/edit-with-ai",
+                  "es/help/saved-settings",
+                  "es/help/uncensored",
+                  "es/help/download-images"
+                ]
+              },
+              {
+                "group": "Personajes",
+                "icon": "user",
+                "pages": [
+                  "es/help/characters",
+                  "es/help/body-types",
+                  "es/help/own-character"
+                ]
+              },
+              {
+                "group": "Video",
+                "icon": "video",
+                "pages": [
+                  "es/help/create-video"
+                ]
+              },
+              {
+                "group": "Contenido de producto",
+                "icon": "file-text",
+                "pages": [
+                  "es/help/product-description",
+                  "es/help/brand-info"
+                ]
+              },
+              {
+                "group": "Créditos y pagos",
+                "icon": "wallet",
+                "pages": [
+                  "es/help/how-credits-work",
+                  "es/help/buy-credits",
+                  "es/help/credits-expire",
+                  "es/help/failed-generation-credits",
+                  "es/help/invoices"
+                ]
+              },
+              {
+                "group": "Integraciones con tiendas",
+                "icon": "store",
+                "pages": [
+                  "es/help/shopify",
+                  "es/help/ikas",
+                  "es/help/trendyol",
+                  "es/help/other-platforms",
+                  "es/help/ai-assistants"
+                ]
+              },
+              {
+                "group": "Cuenta y privacidad",
+                "icon": "shield",
+                "pages": [
+                  "es/help/photos-training",
+                  "es/help/commercial-use",
+                  "es/help/delete-account"
+                ]
+              },
+              {
+                "group": "Solución de problemas",
+                "icon": "life-buoy",
+                "pages": [
+                  "es/help/product-looks-different",
+                  "es/help/generation-failed",
+                  "es/help/generation-taking-long",
+                  "es/help/store-upload-failed",
+                  "es/help/no-characters",
+                  "es/help/contact"
+                ]
+              },
+              {
+                "group": "Programa de afiliados",
+                "icon": "handshake",
+                "pages": [
+                  "es/help/affiliate-program"
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   },

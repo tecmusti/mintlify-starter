@@ -1,0 +1,135 @@
+---
+title: "Request a review of a content check rejection"
+sidebarTitle: "Request a review"
+description: "POST /moderation/reviews: ask estudjo to review a request the content check rejected. Takes the reference_id and a message, returns the review_status."
+keywords: ["review", "content check", "content_rejected", "reference_id", "safety filter", "uncensored"]
+---
+
+Requests to estudjo's Uncensored models go through a content check before and after generation. When the check rejects a request, the response carries a `reference_id`. If you think the rejection is a mistake, send that `reference_id` with a short message to `POST /moderation/reviews`, and estudjo's team reviews it.
+
+## Where the reference_id comes from
+
+| Rejected | Where you find `reference_id` and `can_request_review` |
+| --- | --- |
+| Before generation (your photos or text) | The `422 content_rejected` response of [POST /generate](/api/generations/generate) or [POST /regenerate](/api/generations/regenerate), in `data` |
+| After generation (the generated image) | The failed generation in [GET /status](/api/generations/status), [GET /generations](/api/generations/history) and your [callback](/guides/callbacks) |
+
+You can also list all your rejected requests with [GET /moderation/reviews](/api/moderation/list-reviews).
+
+A `422` rejection looks like this:
+
+```json
+{
+  "success": false,
+  "data": {
+    "can_request_review": true,
+    "reference_id": "744f7bca-df7f-4c66-9036-d60de7b8818a"
+  },
+  "error": {
+    "code": "content_rejected",
+    "message": "Your request did not pass our content check. No credits were used. If you think this is a mistake, you can request a review."
+  }
+}
+```
+
+A review can be requested only when `can_request_review` is `true`.
+
+## Request
+
+|  |  |
+| --- | --- |
+| **Method** | `POST` |
+| **URL** | `https://api.estudjo.com/moderation/reviews` |
+| **Auth** | `X-Api-Key` header |
+
+<ParamField body="reference_id" type="string" required>
+  The `reference_id` of the rejected request (a UUID).
+</ParamField>
+
+<ParamField body="message" type="string" required>
+  Why you think the rejection is a mistake. 1 to 1000 characters; leading and trailing spaces are removed.
+</ParamField>
+
+```bash
+curl -X POST https://api.estudjo.com/moderation/reviews \
+  -H 'X-Api-Key: YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "reference_id": "744f7bca-df7f-4c66-9036-d60de7b8818a",
+    "message": "This is a lace bodysuit on a mannequin, not a person."
+  }'
+```
+
+## Response
+
+### 200: review requested
+
+```json
+{
+  "success": true,
+  "data": {
+    "can_request_review": false,
+    "reference_id": "744f7bca-df7f-4c66-9036-d60de7b8818a",
+    "review_status": "requested"
+  }
+}
+```
+
+<ResponseField name="data" type="object">
+  <Expandable title="data">
+    <ResponseField name="reference_id" type="string">
+      The record you asked about.
+    </ResponseField>
+    <ResponseField name="review_status" type="string">
+      `requested` after a successful request. See [Review statuses](#review-statuses).
+    </ResponseField>
+    <ResponseField name="can_request_review" type="boolean">
+      Whether another message can be sent now. `false` after a successful request.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Review statuses
+
+| `review_status` | Meaning | Can you send a message? |
+| --- | --- | --- |
+| `none` | No review requested yet | Yes |
+| `requested` | Waiting for estudjo's team | No |
+| `needs_more_info` | The team needs more information | Yes, one more message |
+| `approved` | The rejection was a mistake | No |
+| `denied` | The rejection stands | No |
+
+You can request a review once per rejection. If the team answers `needs_more_info`, you can send one more message with the same endpoint; the status then goes back to `requested`. Check the status with [GET /moderation/reviews/\{reference_id\}](/api/moderation/review-status).
+
+## After an approval
+
+- **Rejected before generation:** send exactly the same request again, with the same photos, the same text and the same model. It is not checked again before generation. The generated image is still checked.
+- **Rejected after generation:** the rejected image is not delivered. Start a new generation.
+
+## Errors
+
+| Code | HTTP | Cause |
+| --- | --- | --- |
+| `invalid_input` | 400 | The body can't be read, `reference_id` isn't a UUID, or `message` is empty or longer than 1000 characters |
+| `unauthorized` | 401 | No `X-Api-Key` header was sent |
+| `record_not_found` | 404 | No record with this `reference_id` belongs to your account |
+| `review_not_available` | 409 | The record wasn't rejected (for example a `content_check_failed` error), or a review was already requested. `data.review_status` shows where it stands |
+
+A `409` response:
+
+```json
+{
+  "success": false,
+  "data": {
+    "review_status": "requested"
+  },
+  "error": {
+    "code": "review_not_available",
+    "message": "a review can't be requested for this record"
+  }
+}
+```
+
+<Note>
+  Accounts that are under review can request reviews too. See [GET /account/status](/api/account/status).
+</Note>

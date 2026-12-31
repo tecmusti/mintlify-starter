@@ -129,6 +129,20 @@
                   "api/characters/update",
                   "api/characters/delete"
                 ]
+              },
+              {
+                "group": "Account",
+                "pages": [
+                  "api/account/status"
+                ]
+              },
+              {
+                "group": "Content reviews",
+                "pages": [
+                  "api/moderation/request-review",
+                  "api/moderation/review-status",
+                  "api/moderation/list-reviews"
+                ]
               }
             ]
           },

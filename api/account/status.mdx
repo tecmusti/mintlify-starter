@@ -1,0 +1,109 @@
+---
+title: "Check whether your account can generate"
+sidebarTitle: "Status"
+description: "GET /account/status: read your estudjo account status (active, pending_verification, under_review, suspended) and whether it can generate right now."
+keywords: ["account status", "under review", "suspended", "can_generate", "account_under_review", "account_suspended"]
+---
+
+`GET /account/status` returns your estudjo account's status and whether it can start generations. The status is read fresh on every call, so a change on estudjo's side shows up on your next call. Use it to show a notice before your users try to generate, instead of waiting for a `403` from [POST /generate](/api/generations/generate).
+
+## Request
+
+|  |  |
+| --- | --- |
+| **Method** | `GET` |
+| **URL** | `https://api.estudjo.com/account/status` |
+| **Auth** | `X-Api-Key` header |
+
+This endpoint takes no request parameters. It also answers for accounts that are suspended or under review.
+
+```bash
+curl https://api.estudjo.com/account/status \
+  -H 'X-Api-Key: YOUR_API_KEY'
+```
+
+## Response
+
+<Tabs>
+  <Tab title="Can generate">
+    ```json
+    {
+      "success": true,
+      "data": {
+        "can_generate": true,
+        "status": "active"
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Under review">
+    ```json
+    {
+      "success": true,
+      "data": {
+        "can_generate": false,
+        "message": "Your account is under review. You can't generate during this time.",
+        "status": "under_review"
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Suspended">
+    ```json
+    {
+      "success": true,
+      "data": {
+        "can_generate": false,
+        "message": "Your account is suspended. You can't generate. For questions, email support@estudjo.com.",
+        "status": "suspended"
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+<ResponseField name="data" type="object">
+  <Expandable title="data">
+    <ResponseField name="status" type="string">
+      The account's status:
+
+      | Value | Meaning | Can generate |
+      | --- | --- | --- |
+      | `active` | Normal account | Yes |
+      | `pending_verification` | The email address isn't verified yet | Yes |
+      | `under_review` | estudjo is reviewing the account | No |
+      | `suspended` | The account is suspended | No |
+    </ResponseField>
+
+    <ResponseField name="can_generate" type="boolean">
+      `false` when [POST /generate](/api/generations/generate) and [POST /regenerate](/api/generations/regenerate) would refuse the account with `403`. Branch on this field rather than on `status`.
+    </ResponseField>
+
+    <ResponseField name="message" type="string">
+      A message you can show to the user, in the account's language (English, Turkish or Spanish). Present only when `can_generate` is `false`. It is the same text as the `403` response's `error.message`.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<Note>
+  The response never says why an account is under review or suspended.
+</Note>
+
+## What the statuses mean for your integration
+
+An account that is `under_review` or `suspended` gets `403` on every [POST /generate](/api/generations/generate) and [POST /regenerate](/api/generations/regenerate), with any model:
+
+| Status | Error code |
+| --- | --- |
+| `under_review` | `account_under_review` |
+| `suspended` | `account_suspended` |
+
+Other endpoints keep working for an account under review: the user can still read their balance, history and files, and [request a review](/api/moderation/request-review) of a rejected request.
+
+## Errors
+
+| Code | HTTP | Cause |
+| --- | --- | --- |
+| `unauthorized` | 401 | No `X-Api-Key` header was sent |
+| `invalid_api_key` | 401 | The key is wrong or revoked |
+| `account_not_found` | 404 | The account no longer exists |

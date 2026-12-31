@@ -1,0 +1,59 @@
+---
+title: "Check the review status of a rejected request"
+sidebarTitle: "Review status"
+description: "GET /moderation/reviews/{reference_id}: read the review_status of one of your content check records and whether you can send a review message now."
+keywords: ["review status", "reference_id", "needs_more_info", "approved", "denied"]
+---
+
+After you [request a review](/api/moderation/request-review) of a content check rejection, `GET /moderation/reviews/{reference_id}` tells you where the review stands. It returns only the status, never the reason for the rejection or the reviewer's notes.
+
+## Request
+
+|  |  |
+| --- | --- |
+| **Method** | `GET` |
+| **URL** | `https://api.estudjo.com/moderation/reviews/{reference_id}` |
+| **Auth** | `X-Api-Key` header |
+
+<ParamField path="reference_id" type="string" required>
+  The `reference_id` of one of your content check records (a UUID).
+</ParamField>
+
+```bash
+curl https://api.estudjo.com/moderation/reviews/744f7bca-df7f-4c66-9036-d60de7b8818a \
+  -H 'X-Api-Key: YOUR_API_KEY'
+```
+
+## Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "can_request_review": true,
+    "reference_id": "744f7bca-df7f-4c66-9036-d60de7b8818a",
+    "review_status": "needs_more_info"
+  }
+}
+```
+
+<ResponseField name="data" type="object">
+  <Expandable title="data">
+    <ResponseField name="reference_id" type="string">
+      The record you asked about.
+    </ResponseField>
+    <ResponseField name="review_status" type="string">
+      `none`, `requested`, `needs_more_info`, `approved` or `denied`. See [Review statuses](/api/moderation/request-review#review-statuses).
+    </ResponseField>
+    <ResponseField name="can_request_review" type="boolean">
+      `true` when you can send a message with [POST /moderation/reviews](/api/moderation/request-review) now: the request was rejected and its status is `none` or `needs_more_info`.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Errors
+
+| Code | HTTP | Cause |
+| --- | --- | --- |
+| `unauthorized` | 401 | No `X-Api-Key` header was sent |
+| `record_not_found` | 404 | No record with this `reference_id` belongs to your account, or the value isn't a UUID |

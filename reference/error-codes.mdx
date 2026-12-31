@@ -29,6 +29,13 @@ Every failed response follows this shape:
 | `unauthorized` | 401 | No `X-Api-Key` header was sent | Add your key in the `X-Api-Key` header |
 | `invalid_api_key` | 401 | The `X-Api-Key` value is wrong or the key has been revoked | Verify the key, or create a new one — see [Authentication](/authentication) |
 | `insufficient_credits` | 402 | Your credit balance is too low to cover this generation | Top up your wallet via the estudjo dashboard |
+| `account_under_review` | 403 | The account is under review and can't start generations (`POST /generate`, `POST /regenerate`) | Wait for the review to finish; check with [GET /account/status](/api/account/status) |
+| `account_suspended` | 403 | The account is suspended and can't start generations | Contact [support@estudjo.com](mailto:support@estudjo.com) |
+| `record_not_found` | 404 | No content check record with this `reference_id` belongs to your account | Check the `reference_id` |
+| `account_not_found` | 404 | The account no longer exists |  |
+| `review_not_available` | 409 | A review can't be requested for this record: it wasn't rejected, or a review was already requested | Read `data.review_status`; see [Request a review](/api/moderation/request-review) |
+| `content_rejected` | 422 | The content check rejected the request (Uncensored models only). No credits were used | Use a different photo or text, or [request a review](/api/moderation/request-review) with `data.reference_id` |
+| `content_check_failed` | 503 | The content check couldn't be completed. No credits were used | Retry the request |
 | `not_found` | 404 | The resource doesn't exist, belongs to another account, or has been archived | Confirm the ID is correct and the resource hasn't been deleted |
 | `provider_error` | 502 | The upstream AI provider failed (image and video only) | Retry the generation; if persistent, the prompt + scene may be too long |
 | `db_unavailable` | 500 | The estudjo backend is temporarily unavailable | Retry after a short delay with exponential back-off |
@@ -47,6 +54,16 @@ Every failed response follows this shape:
 
   <Accordion title="not_found (404)">
     `not_found` deliberately makes no distinction between "wrong ID", "belongs to another account", and "archived". This is intentional — exposing that distinction would allow callers to enumerate resources they don't own.
+  </Accordion>
+
+  <Accordion title="content_rejected (422) and content_check_failed (503)">
+    Requests to the Uncensored models are checked before generation. A refused request returns `content_rejected` and an unfinished check returns `content_check_failed`; both carry `data.reference_id`, and `content_rejected` also `data.can_request_review`. The message is the same whatever the reason, and the reason is never returned. No generation is started and no credits are used.
+
+    If the generated image is rejected instead, the generation fails later: `GET /status`, `GET /generations` and your callback show `error_code: content_rejected` (or `content_check_failed`) with a `reference_id`. Reserved credits are released.
+  </Accordion>
+
+  <Accordion title="account_under_review and account_suspended (403)">
+    These codes come only from `POST /generate` and `POST /regenerate`, for every model. The account can still use the other endpoints. To show a notice before your users try to generate, call [GET /account/status](/api/account/status).
   </Accordion>
 
   <Accordion title="provider_error (502)">

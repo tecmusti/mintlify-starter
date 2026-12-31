@@ -1,0 +1,107 @@
+---
+title: "List your requests rejected by the content check"
+sidebarTitle: "List rejections"
+description: "GET /moderation/reviews: page through your requests the content check rejected, newest first, with reference_id, model, task_id and review_status."
+keywords: ["rejected requests", "content check", "reviews", "reference_id", "pagination"]
+---
+
+`GET /moderation/reviews` lists every request of yours that estudjo's content check rejected, newest first. Use it to show your users their rejections and their review status, or to find a `reference_id` to [request a review](/api/moderation/request-review) for. The list never includes the reason for a rejection.
+
+## Request
+
+|  |  |
+| --- | --- |
+| **Method** | `GET` |
+| **URL** | `https://api.estudjo.com/moderation/reviews` |
+| **Auth** | `X-Api-Key` header |
+
+<ParamField query="page" type="integer" default="1">
+  Page number, starting at 1.
+</ParamField>
+
+<ParamField query="limit" type="integer" default="20">
+  Items per page, 1 to 50.
+</ParamField>
+
+```bash
+curl 'https://api.estudjo.com/moderation/reviews?page=1&limit=20' \
+  -H 'X-Api-Key: YOUR_API_KEY'
+```
+
+## Response
+
+```json
+{
+  "success": true,
+  "data": {
+    "page": 1,
+    "per_page": 20,
+    "reviews": [
+      {
+        "can_request_review": true,
+        "check_type": "output",
+        "date_created": "2026-12-31T22:30:52.814074Z",
+        "model": "estudjo/uncensored-plus",
+        "reference_id": "0b6f3a52-7c1e-4d55-9f0e-2a8c1b4e7d90",
+        "review_status": "none",
+        "task_id": "29e096fc52d287b40a4c90850d2afd17"
+      },
+      {
+        "can_request_review": false,
+        "check_type": "input",
+        "date_created": "2026-12-31T22:26:35.45508Z",
+        "model": "estudjo/uncensored-plus",
+        "reference_id": "744f7bca-df7f-4c66-9036-d60de7b8818a",
+        "review_status": "requested"
+      }
+    ],
+    "total": 2
+  }
+}
+```
+
+<ResponseField name="data" type="object">
+  <Expandable title="data">
+    <ResponseField name="reviews" type="object[]">
+      <Expandable title="item">
+        <ResponseField name="reference_id" type="string">
+          The record's reference, for [POST /moderation/reviews](/api/moderation/request-review) and [GET /moderation/reviews/\{reference_id\}](/api/moderation/review-status).
+        </ResponseField>
+        <ResponseField name="date_created" type="string">
+          When the request was checked (RFC 3339).
+        </ResponseField>
+        <ResponseField name="check_type" type="string">
+          `input`: rejected before generation (your photos or text). `output`: the generated image was rejected.
+        </ResponseField>
+        <ResponseField name="model" type="string">
+          The model you chose, for example `estudjo/uncensored-plus`.
+        </ResponseField>
+        <ResponseField name="task_id" type="string">
+          The generation's `task_id`. Present only for `output` rejections; an `input` rejection never started a generation.
+        </ResponseField>
+        <ResponseField name="review_status" type="string">
+          `none`, `requested`, `needs_more_info`, `approved` or `denied`. See [Review statuses](/api/moderation/request-review#review-statuses).
+        </ResponseField>
+        <ResponseField name="can_request_review" type="boolean">
+          `true` when you can send a review message now.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+    <ResponseField name="page" type="integer">
+      The page returned.
+    </ResponseField>
+    <ResponseField name="per_page" type="integer">
+      The page size used.
+    </ResponseField>
+    <ResponseField name="total" type="integer">
+      How many rejected requests you have in total.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Errors
+
+| Code | HTTP | Cause |
+| --- | --- | --- |
+| `invalid_input` | 400 | `page` is not a positive integer, or `limit` is not between 1 and 50 |
+| `unauthorized` | 401 | No `X-Api-Key` header was sent |

@@ -73,6 +73,22 @@ The `status` field progresses through three possible states. The shape of `data`
       }
     }
     ```
+
+    For an Uncensored model whose generated image the content check rejected, the response also carries the fields to [request a review](/api/moderation/request-review):
+
+    ```json
+    {
+      "success": true,
+      "data": {
+        "can_request_review": true,
+        "error_code": "content_rejected",
+        "error_message": "Your request did not pass our content check. No credits were used. If you think this is a mistake, you can request a review.",
+        "reference_id": "0b6f3a52-7c1e-4d55-9f0e-2a8c1b4e7d90",
+        "review_status": "none",
+        "status": "failed"
+      }
+    }
+    ```
   </Tab>
 </Tabs>
 
@@ -92,6 +108,22 @@ The `status` field progresses through three possible states. The shape of `data`
 
     <ResponseField name="error_message" type="string">
       Human-readable description of what went wrong. Present only when `status` is `"failed"`.
+    </ResponseField>
+
+    <ResponseField name="error_code" type="string">
+      `content_rejected` when the content check rejected the generated image, `content_check_failed` when the check couldn't be completed. Present only for these failures (Uncensored models).
+    </ResponseField>
+
+    <ResponseField name="reference_id" type="string">
+      The content check record, for [POST /moderation/reviews](/api/moderation/request-review). Present with `error_code`.
+    </ResponseField>
+
+    <ResponseField name="can_request_review" type="boolean">
+      Whether a review can be requested now. Present with `error_code`.
+    </ResponseField>
+
+    <ResponseField name="review_status" type="string">
+      `none`, `requested`, `needs_more_info`, `approved` or `denied`. Present only with `error_code: content_rejected`.
     </ResponseField>
   </Expandable>
 </ResponseField>

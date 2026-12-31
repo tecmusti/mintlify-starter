@@ -157,6 +157,7 @@
                   "help/edit-with-ai",
                   "help/saved-settings",
                   "help/uncensored",
+                  "help/safety-filter",
                   "help/download-images"
                 ]
               },
@@ -277,6 +278,7 @@
                   "tr/help/edit-with-ai",
                   "tr/help/saved-settings",
                   "tr/help/uncensored",
+                  "tr/help/safety-filter",
                   "tr/help/download-images"
                 ]
               },
@@ -386,6 +388,7 @@
                   "es/help/edit-with-ai",
                   "es/help/saved-settings",
                   "es/help/uncensored",
+                  "es/help/safety-filter",
                   "es/help/download-images"
                 ]
               },

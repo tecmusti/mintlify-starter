@@ -79,6 +79,25 @@ A job with an original generation and one failed regeneration:
 }
 ```
 
+<Accordion title="A task the content check rejected">
+  For an Uncensored model whose generated image the content check rejected, the failed task carries the fields to [request a review](/api/moderation/request-review). The job-level fields don't change.
+
+  ```json
+  "tasks": [
+    { "task_id": "fe3f0ff9d97dbbc214fd16213318eed4", "status": "completed", "date_created": "2027-01-01T01:05:12.402117+03:00" },
+    {
+      "task_id": "7f3c2a91d04b5e68a1c9f0e2b4d6a813",
+      "status": "failed",
+      "date_created": "2027-01-01T01:12:04.118230+03:00",
+      "error_code": "content_rejected",
+      "reference_id": "0b6f3a52-7c1e-4d55-9f0e-2a8c1b4e7d90",
+      "can_request_review": true,
+      "review_status": "none"
+    }
+  ]
+  ```
+</Accordion>
+
 <ResponseField name="generations" type="array">
   Job objects for the requested page.
 
@@ -100,7 +119,37 @@ A job with an original generation and one failed regeneration:
     </ResponseField>
 
     <ResponseField name="tasks" type="array">
-      Every attempt under this job, oldest first. Each has `task_id`, `status`, and `date_created`. Use a `task_id` with [GET /status](/api/generations/status) for that attempt's own result.
+      Every attempt under this job, oldest first. Use a `task_id` with [GET /status](/api/generations/status) for that attempt's own result.
+
+      <Expandable title="Task object">
+        <ResponseField name="task_id" type="string">
+          The attempt's identifier — the same value `POST /generate` or `POST /regenerate` returned.
+        </ResponseField>
+
+        <ResponseField name="status" type="string">
+          `pending`, `completed`, or `failed`.
+        </ResponseField>
+
+        <ResponseField name="date_created" type="string">
+          When the attempt was created.
+        </ResponseField>
+
+        <ResponseField name="error_code" type="string">
+          `content_rejected` when the content check rejected the generated image, `content_check_failed` when the check couldn't be completed. Present only on a failed task with one of these failures (Uncensored models).
+        </ResponseField>
+
+        <ResponseField name="reference_id" type="string">
+          The content check record, for [POST /moderation/reviews](/api/moderation/request-review). Present with `error_code`.
+        </ResponseField>
+
+        <ResponseField name="can_request_review" type="boolean">
+          Whether a review can be requested now. Present with `error_code`.
+        </ResponseField>
+
+        <ResponseField name="review_status" type="string">
+          `none`, `requested`, `needs_more_info`, `approved` or `denied`. Present only with `error_code: content_rejected`.
+        </ResponseField>
+      </Expandable>
     </ResponseField>
 
     <ResponseField name="result_urls" type="string[]">

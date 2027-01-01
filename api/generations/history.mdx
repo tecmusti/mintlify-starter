@@ -95,6 +95,30 @@ curl 'https://api.estudjo.com/generations?status=completed&tool=image&limit=20&p
 }
 ```
 
+<Accordion title="A generation the content check rejected">
+  For an Uncensored model whose generated image the content check rejected, the failed item also carries the fields to [request a review](/api/moderation/request-review):
+
+  ```json
+  {
+    "task_id": "7f3c2a91d04b5e68a1c9f0e2b4d6a813",
+    "job_id": "c4a1e7f2-3b9d-4e6a-8f15-92d0b7c3e5a4",
+    "status": "failed",
+    "error_message": "Your request did not pass our content check. No credits were used. If you think this is a mistake, you can request a review.",
+    "error_code": "content_rejected",
+    "reference_id": "0b6f3a52-7c1e-4d55-9f0e-2a8c1b4e7d90",
+    "can_request_review": true,
+    "review_status": "none",
+    "credits_logs": [
+      { "type": "reserve", "amount": "-6", "balance_after": "10986.5", "date_created": "2027-01-01T01:12:04.118230+03:00" },
+      { "type": "release", "amount": "6", "balance_after": "10992.5", "date_created": "2027-01-01T01:12:31.902114+03:00" }
+    ],
+    "date_created": "2027-01-01T01:12:04.118230+03:00"
+  }
+  ```
+
+  `tool`, `model` and `request` are left out here for brevity; they are present as usual.
+</Accordion>
+
 <ResponseField name="success" type="boolean">
   `true` when the request was valid and the response contains data.
 </ResponseField>
@@ -177,6 +201,22 @@ curl 'https://api.estudjo.com/generations?status=completed&tool=image&limit=20&p
 
         <ResponseField name="error_message" type="string">
           Human-readable failure description. Present only when `status` is `"failed"`.
+        </ResponseField>
+
+        <ResponseField name="error_code" type="string">
+          `content_rejected` when the content check rejected the generated image, `content_check_failed` when the check couldn't be completed. Present only for these failures (Uncensored models).
+        </ResponseField>
+
+        <ResponseField name="reference_id" type="string">
+          The content check record, for [POST /moderation/reviews](/api/moderation/request-review). Present with `error_code`.
+        </ResponseField>
+
+        <ResponseField name="can_request_review" type="boolean">
+          Whether a review can be requested now. Present with `error_code`.
+        </ResponseField>
+
+        <ResponseField name="review_status" type="string">
+          `none`, `requested`, `needs_more_info`, `approved` or `denied`. Present only with `error_code: content_rejected`.
         </ResponseField>
 
         <ResponseField name="credits_logs" type="array">
